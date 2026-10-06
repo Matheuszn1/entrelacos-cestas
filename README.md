@@ -40,30 +40,32 @@ Tudo fica em **`js/catalogo.js`**. Cada cesta é um bloco assim:
 - **Categorias (filtros):** ficam na lista `CATEGORIAS`, no mesmo arquivo.
 - **Preço "sob consulta":** use `preco: null`.
 
-O catálogo já vem preenchido com as cestas do catálogo 2026 do Canva. Confira os preços e ajuste o que precisar.
+O catálogo, as fotos e os preços vieram do catálogo 2026 do Canva.
 
-## Adicionar as fotos
+## Trocar ou adicionar fotos
 
-1. Salve a foto em `img/cestas/` com **o mesmo nome** que está no campo `foto` da cesta (ex.: `cafe-da-manha.jpg`).
+1. Salve a foto em `img/cestas/` (ou `img/adicionais/`) com **o mesmo nome** que está no campo `foto` da cesta (ex.: `cafe-da-manha.jpg`). Para trocar uma foto, basta substituir o arquivo.
 2. Prefira fotos **verticais (4:5)**, com uns 1000px de largura e em `.jpg`. Fotos menores deixam o site mais rápido.
-3. Enquanto a foto não existir, o site mostra um espaço "foto em breve".
+3. Se a foto não existir, o site mostra um espaço "foto em breve".
 
-As fotos de `capa.jpg` e `sobre.jpg` são opcionais. Sem elas, o site usa o fundo kraft com o selo da marca.
+`img/capa.jpg` é o fundo da primeira tela e `img/sobre.jpg` é a foto do "Quem somos". Se apagar essas duas, o site volta a usar o fundo kraft com o selo da marca.
 
 ## WhatsApp
 
-Em `js/catalogo.js`, preencha:
+O número fica em `js/catalogo.js`:
 
 ```js
-whatsapp: "5549999998888",   // 55 + DDD + número, só números
+whatsapp: "554932256007",   // 55 + DDD + número, só números
 ```
 
-Com o número preenchido, cada botão **Encomendar** abre o WhatsApp com uma mensagem pronta, por exemplo:
+Cada botão **Encomendar** abre o WhatsApp com uma mensagem pronta, por exemplo:
 *"Olá! Vim pelo site e gostaria de encomendar a cesta "Café da manhã" (R$ 243,00)."*
-Enquanto estiver vazio, os botões abrem o Direct do Instagram.
+Se o campo ficar vazio, os botões passam a abrir o Direct do Instagram.
 
-## Publicar (GitHub Pages)
+## Site no ar (GitHub Pages)
 
-No GitHub: **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-Em 1 ou 2 minutos o site fica no ar em `https://<seu-usuario>.github.io/entrelacos-cestas/`.
-Cada alteração enviada (commit/push) atualiza o site sozinha.
+O site é publicado pelo GitHub Pages a partir da branch `main`:
+**https://matheuszn1.github.io/entrelacos-cestas/**
+
+Cada alteração enviada (commit/push) atualiza o site sozinha em 1 ou 2 minutos.
+A configuração fica em **Settings → Pages** no repositório.

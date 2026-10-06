@@ -274,7 +274,7 @@ p:last-child { margin-bottom: 0; }
 /* quando existe img/capa.jpg o JavaScript adiciona a foto por trás */
 .hero.has-photo {
   background:
-    linear-gradient(rgba(70, 48, 37, .18), rgba(70, 48, 37, .32)),
+    linear-gradient(rgba(240, 216, 206, .34), rgba(92, 64, 51, .28)),
     var(--hero-photo) center / cover no-repeat,
     var(--kraft);
 }

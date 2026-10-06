@@ -163,12 +163,14 @@
 
   function fotoSeExistir(src, alvo, variavel) {
     if (!src || !alvo) return;
+    // caminho absoluto: url() relativo dentro de variável CSS seria resolvido a partir de css/
+    const absoluto = new URL(src, document.baseURI).href;
     const img = new Image();
     img.onload = () => {
-      alvo.style.setProperty(variavel, "url(\"" + src + "\")");
+      alvo.style.setProperty(variavel, "url(\"" + absoluto + "\")");
       alvo.classList.add("has-photo");
     };
-    img.src = src;
+    img.src = absoluto;
   }
 
   fotoSeExistir(LOJA.fotoCapa, $(".hero"), "--hero-photo");

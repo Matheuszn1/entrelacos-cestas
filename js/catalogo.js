@@ -33,7 +33,7 @@ const LOJA = {
   // WhatsApp para encomendas: 55 + DDD + número, só números.
   // Exemplo: "5549999998888"
   // Enquanto estiver vazio, os botões "Encomendar" abrem o Direct do Instagram.
-  whatsapp: "",
+  whatsapp: "554932256007",
 
   // Fotos de destaque (opcionais). Basta colocar os arquivos nesses caminhos.
   fotoCapa: "img/capa.jpg",   // fundo da primeira tela do site
