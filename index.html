@@ -19,12 +19,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+  <script>
+  document.documentElement.classList.add('js');
+  // se o main.js não carregar em 4 segundos, mostra a página sem animações
+  setTimeout(function () {
+    if (!window.__entrelacosOk) document.documentElement.classList.add('sem-js');
+  }, 4000);
+</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- Ícones reutilizados pela página -->
+   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <path id="leaf" d="M0 0C4-4.2 10-4.2 14 0 10 4.2 4 4.2 0 0Z"/>
@@ -72,7 +79,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <!-- CAPA -->
     <section class="hero" id="inicio">
       <div class="hero-seal reveal">
@@ -146,7 +153,11 @@
 
         <div class="filters" id="filtros" role="group" aria-label="Filtrar cestas por categoria"></div>
 
-        <div class="grid" id="lista-cestas" aria-live="polite"></div>
+        <p class="sr-only" id="status-filtro" role="status"></p>
+        <div class="grid" id="lista-cestas"></div>
+          <noscript>
+        <p class="noscript-msg">Para ver o catálogo, ative o JavaScript do navegador ou chame a gente no <a href="https://www.instagram.com/entrelacos_cestass/">Instagram</a>.</p>
+          </noscript>
 
         <div class="extras">
           <header class="section-head small reveal">

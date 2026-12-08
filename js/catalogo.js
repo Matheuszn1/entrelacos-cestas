@@ -29,6 +29,7 @@ const LOJA = {
   nome: "Entrelaços",
   instagram: "entrelacos_cestass",
   cidade: "Lages · SC",
+  anoCatalogo: 2026,
 
   // WhatsApp para encomendas: 55 + DDD + número, só números.
   // Exemplo: "5549999998888"
