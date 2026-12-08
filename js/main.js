@@ -214,7 +214,7 @@
         el("span", { class: "price", text: precoTexto(a.preco) }),
       ];
       if (a.obs) filhos.push(el("small", { text: a.obs }));
-      extras.append(el("div", { class: "extra reveal" }, filhos));
+      extras.append(el("div", { class: "extra" }, filhos));
     });
     if (!ADICIONAIS_LISTA.length) $(".extras").hidden = true;
 
@@ -263,11 +263,65 @@
     }
   }
 
-  try {
-    iniciarCatalogo();
-  } catch (erro) {
-    avisarFalhaDoCatalogo(erro);
+    /* ---------- dados: Supabase primeiro; se falhar, usa o catalogo.js ---------- */
+
+  const SUPABASE_URL = "https://heshgzsxyebaytdqinuk.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_-jReewEJY_2tg1Wea-i8RA_tMnelDtP";
+
+  async function lerTabela(nome, ordem) {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/" + nome + "?select=*&order=" + ordem, {
+      headers: { apikey: SUPABASE_KEY },
+      signal: AbortSignal.timeout(6000),
+      cache: "no-store",
+    });
+    if (!r.ok) throw new Error(nome + ": erro " + r.status);
+    return r.json();
   }
+
+  async function carregarDoSupabase() {
+    if (typeof LOJA === "undefined") return; // catalogo.js quebrado: deixa o aviso aparecer
+    const [loja, cats, cestas, adicionais] = await Promise.all([
+      lerTabela("loja", "id.asc"),
+      lerTabela("categorias", "ordem.asc"),
+      lerTabela("cestas", "ordem.asc,id.asc"),
+      lerTabela("adicionais", "ordem.asc,id.asc"),
+    ]);
+    if (!cats.length || !cestas.length) throw new Error("catálogo vazio no Supabase");
+
+    const numero = (p) => (p == null ? null : Number(p));
+
+    Object.keys(CATEGORIAS).forEach((k) => delete CATEGORIAS[k]);
+    cats.forEach((c) => (CATEGORIAS[c.chave] = c.nome));
+
+    CESTAS.splice(0, CESTAS.length, ...cestas.map((c) => ({
+      nome: c.nome, categoria: c.categoria, preco: numero(c.preco), itens: c.itens || [],
+      foto: c.foto || "", disponivel: c.disponivel, selo: c.selo || "",
+    })));
+
+    ADICIONAIS.splice(0, ADICIONAIS.length, ...adicionais.map((a) => ({
+      nome: a.nome, preco: numero(a.preco), obs: a.obs || "", foto: a.foto || "",
+    })));
+
+    if (loja[0]) {
+      Object.assign(LOJA, {
+        whatsapp: loja[0].whatsapp, instagram: loja[0].instagram, cidade: loja[0].cidade,
+        anoCatalogo: loja[0].ano_catalogo, fotoCapa: loja[0].foto_capa, fotoSobre: loja[0].foto_sobre,
+      });
+    }
+  }
+
+  const areaLista = $("#lista-cestas");
+  if (areaLista) areaLista.replaceChildren(el("p", { class: "empty-msg", text: "Carregando as cestas…" }));
+
+  carregarDoSupabase()
+    .catch((erro) => console.warn("[catálogo] usando o catalogo.js como reserva:", erro))
+    .then(() => {
+      try {
+        iniciarCatalogo();
+      } catch (erro) {
+        avisarFalhaDoCatalogo(erro);
+      }
+    });
 
   /* ---------- menu, cabeçalho e animações (independentes do catálogo) ---------- */
 
